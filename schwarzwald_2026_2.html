@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>יער שחור אוגוסט 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background: #f5f4f0; color: #1a1a18; direction: rtl; }
+  .header { background: #fff; border-bottom: 1px solid #e5e3da; padding: 1.25rem 1.5rem; position: sticky; top: 0; z-index: 100; }
+  .header-inner { max-width: 820px; margin: 0 auto; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .header h1 { font-size: 20px; font-weight: 500; }
+  .header-sub { font-size: 14px; color: #7a7a76; }
+  .tabs-wrap { background: #fff; border-bottom: 1px solid #e5e3da; position: sticky; top: 57px; z-index: 99; }
+  .tabs { max-width: 820px; margin: 0 auto; display: flex; }
+  .tab { padding: 10px 16px; font-size: 14px; cursor: pointer; border: none; background: none; color: #7a7a76; border-bottom: 2px solid transparent; font-family: inherit; white-space: nowrap; }
+  .tab.active { color: #0F6E56; border-bottom-color: #0F6E56; font-weight: 500; }
+  .tab:hover { color: #1a1a18; }
+  .content { max-width: 820px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .day-card { background: #fff; border: 1px solid #e5e3da; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 10px; }
+  .day-card.alert { border-color: #F09595; }
+  .day-card.weather { border-color: #EF9F27; }
+  .day-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .day-num { width: 36px; height: 36px; border-radius: 50%; background: #E1F5EE; color: #0F6E56; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; flex-shrink: 0; }
+  .day-num.warn { background: #FAEEDA; color: #854F0B; }
+  .day-num.blue { background: #E6F1FB; color: #185FA5; }
+  .day-title { font-size: 15px; font-weight: 500; }
+  .day-date { font-size: 12px; color: #7a7a76; margin-top: 1px; }
+  .tl { list-style: none; }
+  .tl li { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid #f0ede5; font-size: 13px; align-items: flex-start; }
+  .tt { color: #aaa8a0; width: 42px; flex-shrink: 0; padding-top: 1px; font-size: 12px; }
+  .tn { color: #1a1a18; line-height: 1.5; }
+  .ts { font-size: 11px; color: #7a7a76; margin-top: 2px; line-height: 1.5; }
+  .badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 6px; font-weight: 500; margin-right: 4px; vertical-align: middle; }
+  .b-flight { background: #E6F1FB; color: #185FA5; }
+  .b-ticket { background: #EEEDFE; color: #3C3489; }
+  .b-car { background: #FAC775; color: #633806; }
+  .checklist { list-style: none; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-top: 1px solid #f0ede5; font-size: 13px; }
+  .check-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .check-text { color: #1a1a18; line-height: 1.5; }
+  .check-sub { font-size: 11px; color: #7a7a76; margin-top: 2px; }
+  .gear-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 10px; }
+  .gear-item { background: #f5f4f0; border-radius: 8px; padding: 10px 12px; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .gear-item span { color: #7a7a76; font-size: 11px; display: block; margin-top: 2px; }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 1.25rem; }
+  .info-card { background: #fff; border: 1px solid #e5e3da; border-radius: 12px; padding: 1rem; }
+  .ic-label { font-size: 11px; color: #7a7a76; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .ic-title { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+  .ic-sub { font-size: 12px; color: #7a7a76; margin-top: 2px; line-height: 1.5; }
+  .alert-box { border-radius: 12px; padding: 1rem; margin-bottom: 10px; }
+  .alert-warn { background: #FAEEDA; border: 1px solid #EF9F27; }
+  .alert-info { background: #E1F5EE; border: 1px solid #1D9E75; }
+  .alert-title { font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+  .alert-warn .alert-title { color: #854F0B; }
+  .alert-info .alert-title { color: #085041; }
+  .alert-body { font-size: 13px; line-height: 1.6; color: #1a1a18; }
+  .section-title { font-size: 13px; font-weight: 500; color: #7a7a76; margin-bottom: 10px; margin-top: 1.25rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .section-title:first-child { margin-top: 0; }
+  /* Places */
+  .place-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .place-card { background: #fff; border: 1px solid #e5e3da; border-radius: 12px; padding: 1rem; }
+  .place-icon { font-size: 20px; margin-bottom: 6px; }
+  .place-name { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+  .place-desc { font-size: 12px; color: #7a7a76; line-height: 1.5; margin-bottom: 8px; }
+  .link-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .link-btn { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 6px; text-decoration: none; font-weight: 500; }
+  .lb-green { background: #E1F5EE; color: #085041; }
+  .lb-blue { background: #E6F1FB; color: #185FA5; }
+  .lb-purple { background: #EEEDFE; color: #3C3489; }
+  .lb-map { background: #f0ede5; color: #555; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <h1>🌲 יער שחור ופרייבורג</h1>
+    <span class="header-sub">9–15 באוגוסט 2026 · משפחות</span>
+  </div>
+</div>
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('schedule',this)">📅 לוח זמנים</button>
+    <button class="tab" onclick="showTab('places',this)">📍 אטרקציות</button>
+    <button class="tab" onclick="showTab('logistics',this)">🚗 לוגיסטיקה</button>
+    <button class="tab" onclick="showTab('todo',this)">✅ לסגור מראש</button>
+    <button class="tab" onclick="showTab('gear',this)">🎒 ציוד</button>
+  </div>
+</div>
+<div class="content">
+
+<!-- SCHEDULE -->
+<div id="schedule" class="section active">
+  <div class="day-card">
+    <div class="day-header"><div class="day-num blue">9/8</div><div><div class="day-title">נחיתה בציריך</div><div class="day-date">ראשון · יום הגעה בלבד</div></div></div>
+    <ul class="tl">
+      <li><span class="tt">20:40</span><div><div class="tn">נחיתה ZRH <span class="badge b-flight">LX 253 · SWISS</span></div><div class="ts">TLV 17:20 → ZRH 20:40 · טרמינל 3</div></div></li>
+      <li><span class="tt">21:30</span><div><div class="tn">התארגנות ומעבר למלון ליד שדה התעופה</div><div class="ts">בלי תכניות — יום הגעה בלבד</div></div></li>
+    </ul>
+  </div>
+  <div class="day-card">
+    <div class="day-header"><div class="day-num">10/8</div><div><div class="day-title">לינדט ופרייבורג</div><div class="day-date">שני</div></div></div>
+    <ul class="tl">
+      <li><span class="tt">בוקר</span><div><div class="tn">ארוחת בוקר במלון</div></div></li>
+      <li><span class="tt">09:00</span><div><div class="tn">איסוף שתי המכוניות <span class="badge b-car">ZRH Airport</span></div><div class="ts">שישה מושבי בטיחות/בוסטרים</div></div></li>
+      <li><span class="tt">10:30</span><div><div class="tn">Lindt Home of Chocolate <span class="badge b-ticket">כרטיסים מתוארכים</span></div><div class="ts">כניסה ב-10:30 או 11:00 · כשעה וחצי–שעתיים · Kilchberg, ~20 דק' מ-ZRH</div></div></li>
+      <li><span class="tt">13:00</span><div><div class="tn">נסיעה לפרייבורג</div><div class="ts">~2 שעות · מעבר גבול שווייץ–גרמניה</div></div></li>
+      <li><span class="tt">15:30</span><div><div class="tn">הגעה לפרייבורג · פריקת מזוודות לדירה</div></div></li>
+      <li><span class="tt">16:30</span><div><div class="tn">קניות לדירה</div></div></li>
+      <li><span class="tt">18:00</span><div><div class="tn">טיול רגוע בעיר העתיקה של פרייבורג</div></div></li>
+    </ul>
+  </div>
+  <div class="day-card">
+    <div class="day-header"><div class="day-num">11/8</div><div><div class="day-title">אירופה-פארק 🎢</div><div class="day-date">שלישי · יום מלא בפארק</div></div></div>
+    <ul class="tl">
+      <li><span class="tt">07:45</span><div><div class="tn">יציאה מפרייבורג</div><div class="ts">הגעה לחניה לפני 08:30</div></div></li>
+      <li><span class="tt">08:30</span><div><div class="tn">חניה ופתיחת הפארק <span class="badge b-ticket">כרטיסים + חניה מראש</span></div><div class="ts">להוריד את האפליקציה לפני הנסיעה · Reserved Parking ישירות מול הכניסה</div></div></li>
+      <li><span class="tt">09:00</span><div><div class="tn">פיצול לפי גיל וגובה</div><div class="ts">להשתמש ב-Baby Switch · VirtualLine App לזמני המתנה</div></div></li>
+      <li><span class="tt">13:00</span><div><div class="tn">ארוחת צהריים — נקודת מפגש משותפת</div><div class="ts">לקבוע מקום ושעה מראש</div></div></li>
+      <li><span class="tt">סיום</span><div><div class="tn">נקודת מפגש לקראת יציאה</div><div class="ts">בלי תכניות ערב</div></div></li>
+    </ul>
+  </div>
+  <div class="day-card weather">
+    <div class="day-header"><div class="day-num warn">12/8</div><div><div class="day-title">פלדברג וטיטיזה</div><div class="day-date">רביעי · <span style="color:#854F0B;">תלוי מזג אוויר — ניתן להחליף עם 13.8</span></div></div></div>
+    <ul class="tl">
+      <li><span class="tt">בוקר</span><div><div class="tn">רכבל פלדברג</div><div class="ts">תצפית · מסלול הגמדים הקצר · 1,493 מ'</div></div></li>
+      <li><span class="tt">אחה"צ</span><div><div class="tn">אגם טיטיזה</div><div class="ts">שיט קצר · טיילת · גלידה · זמן רגוע</div></div></li>
+    </ul>
+  </div>
+  <div class="day-card weather">
+    <div class="day-header"><div class="day-num warn">13/8</div><div><div class="day-title">מוזיאון פתוח וטריברג</div><div class="day-date">חמישי · <span style="color:#854F0B;">ניתן להחליף עם 12.8</span></div></div></div>
+    <ul class="tl">
+      <li><span class="tt">בוקר</span><div><div class="tn">מוזיאון Vogtsbauernhof</div><div class="ts">מוזיאון כפר פתוח — חוויה לילדים · Gutach</div></div></li>
+      <li><span class="tt">צהריים</span><div><div class="tn">ארוחת צהריים</div></div></li>
+      <li><span class="tt">אחה"צ</span><div><div class="tn">מפלי טריברג — לפי מצב הילדים</div><div class="ts">אם כולם עייפים — חוזרים מוקדם לפרייבורג</div></div></li>
+    </ul>
+  </div>
+  <div class="day-card alert">
+    <div class="day-header"><div class="day-num warn">14/8</div><div><div class="day-title">מפלי הריין וחזרה לציריך</div><div class="day-date">שישי · <span style="color:#A32D2D;">צ'ק-אאוט עד 08:30</span></div></div></div>
+    <ul class="tl">
+      <li><span class="tt">08:30</span><div><div class="tn">צ'ק-אאוט ויציאה מפרייבורג</div></div></li>
+      <li><span class="tt">10:00</span><div><div class="tn">Rhine Falls — מפלי הריין</div><div class="ts">~1:45 מפרייבורג</div></div></li>
+      <li><span class="tt">13:30</span><div><div class="tn">עזיבת המפלים — לא יאוחר מ-14:00</div></div></li>
+      <li><span class="tt">15:00</span><div><div class="tn">הגעה למלון ליד ZRH</div></div></li>
+      <li><span class="tt">ערב</span><div><div class="tn">החזרת הרכבים אם הטיסה מוקדמת</div></div></li>
+    </ul>
+  </div>
+  <div class="day-card">
+    <div class="day-header"><div class="day-num blue">15/8</div><div><div class="day-title">טיסה הביתה ✈️</div><div class="day-date">שבת</div></div></div>
+    <ul class="tl">
+      <li><span class="tt">בוקר</span><div><div class="tn">החזרת רכבים (אם לא הוחזרו אמש)</div><div class="ts">Car Rental Center, Level 1, ZRH Airport</div></div></li>
+      <li><span class="tt"></span><div><div class="tn">טיסה חזור לישראל <span class="badge b-flight">SWISS · ZRH → TLV</span></div></div></li>
+    </ul>
+  </div>
+</div>
+
+<!-- PLACES -->
+<div id="places" class="section">
+  <div class="place-grid">
+    <div class="place-card">
+      <div class="place-icon">🍫</div>
+      <div class="place-name">Lindt Home of Chocolate</div>
+      <div class="place-desc">מוזיאון שוקולד אינטראקטיבי עם מזרקת שוקולד ענקית · Kilchberg, 20 דק' מ-ZRH · חובה להזמין מראש!</div>
+      <div class="link-row">
+        <a class="link-btn lb-green" href="https://www.lindt-home-of-chocolate.com/en/" target="_blank">אתר רשמי</a>
+        <a class="link-btn lb-purple" href="https://www.lindt-home-of-chocolate.com/en/tickets-and-prices/" target="_blank">כרטיסים</a>
+        <a class="link-btn lb-map" href="https://maps.google.com/?q=Lindt+Home+of+Chocolate+Kilchberg" target="_blank">מפה</a>
+      </div>
+    </div>
+    <div class="place-card">
+      <div class="place-icon">🎢</div>
+      <div class="place-name">אירופה-פארק</div>
+      <div class="place-desc">פארק שעשועים גדול בגרמניה · Rust · ~45 דק' מפרייבורג · לקנות כרטיסים + חניה מראש ולחסוך €10 לכרטיס!</div>
+      <div class="link-row">
+        <a class="link-btn lb-green" href="https://www.europapark.de/en" target="_blank">אתר רשמי</a>
+        <a class="link-btn lb-purple" href="https://www.europapark.de/en/theme-park/tickets-offers" target="_blank">כרטיסים + חניה</a>
+        <a class="link-btn lb-blue" href="https://www.europapark.de/en/theme-park/info/plan-your-visit/arrival-europa-park" target="_blank">הגעה וחניה</a>
+        <a class="link-btn lb-map" href="https://maps.google.com/?q=Europa-Park+Rust" target="_blank">מפה</a>
+      </div>
+    </div>
+    <div class="place-card">
+      <div class="place-icon">⛰️</div>
+      <div class="place-name">פלדברג + רכבל</div>
+      <div class="place-desc">הר הגבוה ביותר ביער השחור · 1,493 מ' · רכבל לפסגה עם תצפית ומסלול הגמדים</div>
+      <div class="link-row">
+        <a class="link-btn lb-green" href="https://www.feldberg-erlebnis.de/en" target="_blank">אתר רכבל</a>
+        <a class="link-btn lb-purple" href="https://www.feldberg-erlebnis.de/en" target="_blank">כרטיסים</a>
+        <a class="link-btn lb-map" href="https://maps.google.com/?q=Feldberg+Schwarzwald" target="_blank">מפה</a>
+      </div>
+    </div>
+    <div class="place-card">
+      <div class="place-icon">🌊</div>
+      <div class="place-name">אגם טיטיזה</div>
+      <div class="place-desc">אגם יפהפה ביער השחור · שיט, טיילת, גלידה, זמן רגוע עם ילדים</div>
+      <div class="link-row">
+        <a class="link-btn lb-green" href="https://www.titisee.de" target="_blank">אתר רשמי</a>
+        <a class="link-btn lb-map" href="https://maps.google.com/?q=Titisee+Black+Forest" target="_blank">מפה</a>
+      </div>
+    </div>
+    <div class="place-card">
+      <div class="place-icon">🏚️</div>
+      <div class="place-name">מוזיאון Vogtsbauernhof</div>
+      <div class="place-desc">מוזיאון כפר פתוח עם 600 שנות היסטוריה · חוויה מצוינת לילדים · Gutach</div>
+      <div class="link-row">
+        <a class="link-btn lb-green" href="https://www.vogtsbauernhof.de/en" target="_blank">אתר רשמי</a>
+        <a class="link-btn lb-map" href="https://maps.google.com/?q=Vogtsbauernhof+Gutach" target="_blank">מפה</a>
+      </div>
+    </div>
+    <div class="place-card">
+      <div class="place-icon">💧</div>
+      <div class="place-name">מפלי טריברג</div>
+      <div class="place-desc">המפלים הגבוהים בגרמניה · 163 מ' · יש דמי כניסה · כניסה חופשית לפני 09:00 ואחרי 19:00</div>
+      <div class="link-row">
+        <a class="link-btn lb-green" href="https://www.triberg.de/tourismus-freizeit/natur-erlebnis/deutschlands-hoechste-wasserfaelle" target="_blank">אתר רשמי</a>
+        <a class="link-btn lb-map" href="https://maps.google.com/?q=Triberg+Waterfalls" target="_blank">מפה</a>
+      </div>
+    </div>
+    <div class="place-card">
+      <div class="place-icon">🌊</div>
+      <div class="place-name">Rhine Falls — מפלי הריין</div>
+      <div class="place-desc">גדולי מפלי אירופה · כניסה חופשית מהחוף · כרטיסים לסירות ומעלית זכוכית</div>
+      <div class="link-row">
+        <a class="link-btn lb-green" href="https://www.rhinefalls.com" target="_blank">אתר רשמי</a>
+        <a class="link-btn lb-purple" href="https://schiffmaendli.ch/en/rhine-falls/" target="_blank">סירות וכרטיסים</a>
+        <a class="link-btn lb-map" href="https://maps.google.com/?q=Rhine+Falls+Schaffhausen" target="_blank">מפה</a>
+      </div>
+    </div>
+    <div class="place-card">
+      <div class="place-icon">🏙️</div>
+      <div class="place-name">פרייבורג — עיר העתיקה</div>
+      <div class="place-desc">עיר אוניברסיטאית יפהפייה עם תעלות מים, קתדרלה גותית ושווקים</div>
+      <div class="link-row">
+        <a class="link-btn lb-green" href="https://www.freiburg.de/pb/,Lde/208640.html" target="_blank">תיירות פרייבורג</a>
+        <a class="link-btn lb-map" href="https://maps.google.com/?q=Freiburg+im+Breisgau+Altstadt" target="_blank">מפה</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGISTICS -->
+<div id="logistics" class="section">
+  <div class="section-title">הזמנות</div>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="ic-label">✈️ טיסה הלוך</div>
+      <div class="ic-title">LX 253 · SWISS Economy</div>
+      <div class="ic-sub">9.8 · TLV 17:20 → ZRH 20:40 · טרמינל 3</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">🛬 טיסה חזור</div>
+      <div class="ic-title">SWISS Economy</div>
+      <div class="ic-sub">15.8 · ZRH → TLV · טרמינל 3</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">🏨 לינה — ציריך (2 לילות)</div>
+      <div class="ic-title">מלון ליד שדה התעופה</div>
+      <div class="ic-sub">9.8 עם הגעה · 14.8 לפני טיסה</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">🏠 לינה — פרייבורג (4 לילות)</div>
+      <div class="ic-title">דירה בפרייבורג</div>
+      <div class="ic-sub">10.8–14.8 · לברר הוראות חניה ופריקה</div>
+    </div>
+  </div>
+  <div class="section-title">רכבים</div>
+  <div class="alert-box alert-info">
+    <div class="alert-title">🚗 שתי מכוניות מ-ZRH Airport — 10.8 בבוקר</div>
+    <div class="alert-body">לוודא שיש מקום לכל המזוודות בשני הרכבים. לחלק את מושבי הבטיחות מראש — 6 מושבים/בוסטרים סה"כ לפי גיל וגובה.</div>
+  </div>
+  <div class="section-title">נסיעות עיקריות</div>
+  <div style="background:#fff;border:1px solid #e5e3da;border-radius:12px;padding:1rem 1.25rem;">
+    <ul class="tl" style="margin-top:0;">
+      <li><span class="tt" style="width:60px;">10.8</span><div><div class="tn">ZRH → Lindt (Kilchberg) → פרייבורג</div><div class="ts">Kilchberg ~20 דק' מ-ZRH · פרייבורג ~2 שעות מ-Lindt · מעבר גבול שווייץ–גרמניה</div></div></li>
+      <li><span class="tt" style="width:60px;">11.8</span><div><div class="tn">פרייבורג → אירופה-פארק (Rust) → פרייבורג</div><div class="ts">~45 דקות לכל כיוון · יציאה 07:45</div></div></li>
+      <li><span class="tt" style="width:60px;">12/13.8</span><div><div class="tn">פרייבורג → פלדברג / טיטיזה / Vogtsbauernhof / טריברג</div><div class="ts">כולם ~40–60 דקות מפרייבורג</div></div></li>
+      <li><span class="tt" style="width:60px;">14.8</span><div><div class="tn">פרייבורג → Rhine Falls → ZRH Airport</div><div class="ts">Rhine Falls ~1:45 מפרייבורג · ZRH ~45 דק' מ-Rhine Falls</div></div></li>
+    </ul>
+  </div>
+  <div class="section-title" style="margin-top:1rem;">מעבר גבול</div>
+  <div class="alert-box alert-warn">
+    <div class="alert-title">⚠️ שווייץ–גרמניה</div>
+    <div class="alert-body">שווייץ חברה ב-Schengen — בדרך כלל אין בדיקה בגבול, אך לוודא שכל הנוסעים מחזיקים מסמכים תקפים. לילדים מומלץ אישור נסיעה.</div>
+  </div>
+</div>
+
+<!-- TODO -->
+<div id="todo" class="section">
+  <div style="background:#fff;border:1px solid #e5e3da;border-radius:12px;padding:1rem 1.25rem;">
+    <ul class="checklist">
+      <li>
+        <span class="check-icon">🍫</span>
+        <div>
+          <div class="check-text">כרטיסים מתוארכים ל-Lindt Home of Chocolate</div>
+          <div class="check-sub">כניסה ב-10:30 או 11:00 · 10.8 · <a href="https://www.lindt-home-of-chocolate.com/en/tickets-and-prices/" target="_blank" style="color:#0F6E56;">לרכישה באתר הרשמי ←</a></div>
+        </div>
+      </li>
+      <li>
+        <span class="check-icon">🎢</span>
+        <div>
+          <div class="check-text">כרטיסים + חניה לאירופה-פארק — לחסוך €10 לכרטיס!</div>
+          <div class="check-sub">11.8 · Reserved Parking €32 · <a href="https://www.europapark.de/en/theme-park/tickets-offers" target="_blank" style="color:#0F6E56;">לרכישה באתר הרשמי ←</a></div>
+        </div>
+      </li>
+      <li>
+        <span class="check-icon">🚗</span>
+        <div>
+          <div class="check-text">שתי מכוניות מ-ZRH Airport</div>
+          <div class="check-sub">לוודא מקום למזוודות · לתאם איסוף שתי המכוניות ביחד</div>
+        </div>
+      </li>
+      <li>
+        <span class="check-icon">💺</span>
+        <div>
+          <div class="check-text">שישה מושבי בטיחות/בוסטרים</div>
+          <div class="check-sub">לפי גיל וגובה כל ילד · לחלק בין שני הרכבים מראש</div>
+        </div>
+      </li>
+      <li>
+        <span class="check-icon">🛂</span>
+        <div>
+          <div class="check-text">אישור מעבר גבול שווייץ–גרמניה</div>
+          <div class="check-sub">Schengen — לוודא מסמכים תקפים לכולם</div>
+        </div>
+      </li>
+      <li>
+        <span class="check-icon">🅿️</span>
+        <div>
+          <div class="check-text">הוראות חניה ופריקת מזוודות ליד הדירה בפרייבורג</div>
+          <div class="check-sub">לפנות לבעל הדירה מראש</div>
+        </div>
+      </li>
+      <li>
+        <span class="check-icon">📱</span>
+        <div>
+          <div class="check-text">הורדת אפליקציית אירופה-פארק</div>
+          <div class="check-sub">זמני המתנה, מפה, Baby Switch, VirtualLine · <a href="https://www.europapark.de/en/theme-park/service/europa-park-app" target="_blank" style="color:#0F6E56;">דף האפליקציה ←</a></div>
+        </div>
+      </li>
+      <li>
+        <span class="check-icon">📍</span>
+        <div>
+          <div class="check-text">קביעת נקודות מפגש באירופה-פארק</div>
+          <div class="check-sub">נקודת מפגש לצהריים + נקודת מפגש לסיום · לתאם עם כולם לפני הכניסה</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- GEAR -->
+<div id="gear" class="section">
+  <div style="background:#fff;border:1px solid #e5e3da;border-radius:12px;padding:1rem 1.25rem;">
+    <div class="gear-grid">
+      <div class="gear-item">🛒 עגלה<span>לנסיעות ארוכות</span></div>
+      <div class="gear-item">🎒 מנשא לילד בן 3<span>לטיולי הרים ופארק</span></div>
+      <div class="gear-item">👟 נעליים סגורות<span>לכולם — חובה</span></div>
+      <div class="gear-item">🧥 מעילי גשם דקים<span>הרים ומזג אוויר משתנה</span></div>
+      <div class="gear-item">👕 בגדים להחלפה<span>לכל ילד — שעשועי מים</span></div>
+      <div class="gear-item">💧 בקבוקי מים<span>אחד לכל אדם</span></div>
+      <div class="gear-item">🍪 חטיפים<span>לדרך ולפארק</span></div>
+      <div class="gear-item">🏷️ מדבקת טלפון לילדים<span>מספר טלפון על כל ילד</span></div>
+    </div>
+  </div>
+  <div class="alert-box alert-warn" style="margin-top:10px;">
+    <div class="alert-title">💡 Baby Switch באירופה-פארק</div>
+    <div class="alert-body">אחד ממתין עם הילד הקטן, השני רוכב — ואז מחליפים עם קדימות. לבקש מהעובד בכניסה לאטרקציה.</div>
+  </div>
+  <div class="alert-box alert-info">
+    <div class="alert-title">🌧️ ימים תלויי מזג אוויר</div>
+    <div class="alert-body">ימי 12.8 ו-13.8 ניתנים להחלפה ביניהם לפי תחזית. פלדברג וטיטיזה דורשים מזג אוויר טוב. מוזיאון Vogtsbauernhof מתאים יותר לגשם קל.</div>
+  </div>
+</div>
+
+</div>
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
